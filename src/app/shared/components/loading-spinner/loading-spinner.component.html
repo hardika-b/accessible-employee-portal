@@ -1,0 +1,16 @@
+<div [class]="getContainerClass()">
+  <div 
+    [class]="getSpinnerClass()"
+    role="status"
+    aria-live="polite"
+    aria-label="Loading">
+  </div>
+  
+  <span *ngIf="message" [class]="getMessageClass()">
+    {{ message }}
+  </span>
+  
+  <span class="visually-hidden">
+    Loading{{ message ? ': ' + message : '' }}
+  </span>
+</div>

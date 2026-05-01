@@ -1,0 +1,48 @@
+<section class="dashboard-stats" aria-label="Dashboard Statistics">
+  <h2 class="sr-only">Dashboard Statistics</h2>
+  
+  <div class="row g-4">
+    <div 
+      *ngFor="let stat of stats; trackBy: trackByStat"
+      class="col-md-6 col-lg-3">
+      
+      <article 
+        class="stat-card card h-100"
+        [class]="getStatBgColorClass(stat.color)"
+        role="article"
+        tabindex="0">
+        
+        <div class="card-body">
+          <div class="stat-header d-flex align-items-center justify-content-between mb-3">
+            <h3 class="stat-title h6 mb-0">{{ stat.title }}</h3>
+            <i 
+              [class]="'bi ' + stat.icon"
+              class="stat-icon"
+              [class]="getStatColorClass(stat.color)"
+              aria-hidden="true">
+            </i>
+          </div>
+          
+          <div class="stat-content">
+            <div class="stat-value d-flex align-items-baseline">
+              <span class="stat-number display-6 fw-bold">{{ stat.value }}</span>
+              <span class="stat-unit ms-1 text-muted">{{ stat.unit }}</span>
+            </div>
+            
+            <div class="stat-trend d-flex align-items-center mt-2">
+              <i 
+                [class]="'bi ' + getTrendIcon(stat.trend)"
+                class="trend-icon me-1"
+                [class]="getTrendColorClass(stat.trend)"
+                aria-hidden="true">
+              </i>
+              <span class="trend-text small" [class]="getTrendColorClass(stat.trend)">
+                {{ getTrendText(stat.trend) }}
+              </span>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>

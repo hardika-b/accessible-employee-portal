@@ -1,0 +1,112 @@
+.recent-activity {
+  .card {
+    border: 1px solid #dee2e6;
+    border-radius: 0.75rem;
+    
+    .card-header {
+      background-color: #f8f9fa;
+      border-bottom: 1px solid #dee2e6;
+      padding: 1rem 1.25rem;
+      
+      .card-title {
+        color: #495057;
+        font-weight: 600;
+      }
+    }
+  }
+  
+  .activity-list {
+    .activity-item {
+      padding: 1rem 0;
+      border-bottom: 1px solid #f1f3f4;
+      
+      &:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+      }
+      
+      .activity-icon {
+        flex-shrink: 0;
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: rgba(0, 123, 255, 0.1);
+        border-radius: 50%;
+        
+        i {
+          font-size: 1rem;
+        }
+      }
+      
+      .activity-content {
+        min-width: 0;
+        
+        .activity-title {
+          color: #212529;
+          font-weight: 600;
+          line-height: 1.4;
+        }
+        
+        .activity-description {
+          color: #6c757d;
+          font-size: 0.875rem;
+          line-height: 1.5;
+        }
+        
+        .activity-meta {
+          .activity-timestamp {
+            font-size: 0.75rem;
+            color: #6c757d;
+          }
+          
+          .activity-status {
+            font-size: 0.75rem;
+            font-weight: 500;
+          }
+        }
+      }
+    }
+  }
+  
+  .activity-footer {
+    text-align: center;
+    padding-top: 1rem;
+    border-top: 1px solid #f1f3f4;
+  }
+}
+
+// High contrast mode support
+@media (prefers-contrast: high) {
+  .recent-activity {
+    .card {
+      border-width: 2px;
+      
+      .card-header {
+        border-bottom-width: 2px;
+      }
+    }
+    
+    .activity-list {
+      .activity-item {
+        border-bottom-width: 2px;
+      }
+    }
+    
+    .activity-footer {
+      border-top-width: 2px;
+    }
+  }
+}
+
+// Reduced motion support
+@media (prefers-reduced-motion: reduce) {
+  .recent-activity {
+    .activity-footer {
+      button {
+        transition: none;
+      }
+    }
+  }
+}

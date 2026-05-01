@@ -1,0 +1,133 @@
+<header class="header" role="banner">
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary" role="navigation" aria-label="Main navigation">
+    <div class="container-fluid">
+      <button 
+        class="navbar-toggler" 
+        type="button" 
+        (click)="onMenuButtonClick()"
+        (keydown)="keydown.emit($event)"
+        aria-label="Toggle navigation menu"
+        aria-expanded="{{ isNavigationOpen }}"
+        aria-controls="mainNavigation">
+        <span class="navbar-toggler-icon"></span>
+        <span class="visually-hidden">Toggle navigation menu</span>
+      </button>
+
+      <a class="navbar-brand" href="/dashboard" routerLink="/dashboard" aria-label="Employee Portal Home">
+        <img src="assets/logo.svg" alt="Company Logo" class="brand-logo me-2" width="32" height="32">
+        Employee Portal
+      </a>
+
+      <div 
+        class="collapse navbar-collapse" 
+        [class.show]="isNavigationOpen"
+        id="mainNavigation"
+        appFocusTrap
+        [appFocusTrap]="isNavigationOpen">
+        
+        <ul class="navbar-nav me-auto" role="menubar">
+          <li class="nav-item" role="none">
+            <a 
+              class="nav-link" 
+              href="/dashboard" 
+              routerLink="/dashboard"
+              routerLinkActive="active"
+              (click)="onNavigationLinkClick('/dashboard', 'Dashboard')"
+              role="menuitem"
+              aria-current="page">
+              Dashboard
+            </a>
+          </li>
+          <li class="nav-item" role="none">
+            <a 
+              class="nav-link" 
+              href="/profile" 
+              routerLink="/profile"
+              routerLinkActive="active"
+              (click)="onNavigationLinkClick('/profile', 'Profile')"
+              role="menuitem">
+              Profile
+            </a>
+          </li>
+          <li class="nav-item" role="none">
+            <a 
+              class="nav-link" 
+              href="/leave" 
+              routerLink="/leave"
+              routerLinkActive="active"
+              (click)="onNavigationLinkClick('/leave', 'Leave Management')"
+              role="menuitem">
+              Leave Management
+            </a>
+          </li>
+        </ul>
+
+        <div class="navbar-nav ms-auto" role="menubar">
+          <div class="nav-item dropdown" role="none">
+            <button 
+              class="btn btn-link nav-link dropdown-toggle" 
+              type="button"
+              id="userMenu"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+              aria-haspopup="true"
+              role="menuitem">
+              <span class="visually-hidden">User menu for </span>
+              {{ getUserDisplayName() }}
+            </button>
+            
+            <ul 
+              class="dropdown-menu dropdown-menu-end" 
+              aria-labelledby="userMenu"
+              role="menu">
+              <li role="none">
+                <h6 class="dropdown-header" role="presentation">
+                  {{ getUserDisplayName() }}
+                  <small class="text-muted d-block">{{ getUserRole() }}</small>
+                </h6>
+              </li>
+              <li role="none">
+                <hr class="dropdown-divider" role="presentation">
+              </li>
+              <li role="none">
+                <a 
+                  class="dropdown-item" 
+                  href="/profile" 
+                  routerLink="/profile"
+                  (click)="onNavigationLinkClick('/profile', 'Profile')"
+                  role="menuitem">
+                  <i class="bi bi-person me-2" aria-hidden="true"></i>
+                  Profile
+                </a>
+              </li>
+              <li role="none">
+                <a 
+                  class="dropdown-item" 
+                  href="/settings" 
+                  routerLink="/settings"
+                  (click)="onNavigationLinkClick('/settings', 'Settings')"
+                  role="menuitem">
+                  <i class="bi bi-gear me-2" aria-hidden="true"></i>
+                  Settings
+                </a>
+              </li>
+              <li role="none">
+                <hr class="dropdown-divider" role="presentation">
+              </li>
+              <li role="none">
+                <button 
+                  class="dropdown-item" 
+                  type="button"
+                  (click)="onLogout()"
+                  role="menuitem">
+                  <i class="bi bi-box-arrow-right me-2" aria-hidden="true"></i>
+                  Logout
+                </button>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>

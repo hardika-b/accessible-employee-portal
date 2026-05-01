@@ -1,0 +1,33 @@
+<section class="quick-actions" aria-label="Quick Actions">
+  <div class="card">
+    <div class="card-header">
+      <h2 class="card-title h5 mb-0">Quick Actions</h2>
+    </div>
+    
+    <div class="card-body">
+      <div class="action-grid">
+        <button
+          *ngFor="let action of quickActions; trackBy: trackByAction"
+          type="button"
+          class="action-button"
+          [class]="getActionBgColorClass(action.color)"
+          (click)="onActionClick(action)"
+          [attr.aria-label]="action.title + ': ' + action.description">
+          
+          <div class="action-icon">
+            <i 
+              [class]="'bi ' + action.icon"
+              [class]="getActionColorClass(action.color)"
+              aria-hidden="true">
+            </i>
+          </div>
+          
+          <div class="action-content">
+            <h3 class="action-title h6 mb-1">{{ action.title }}</h3>
+            <p class="action-description small text-muted mb-0">{{ action.description }}</p>
+          </div>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>

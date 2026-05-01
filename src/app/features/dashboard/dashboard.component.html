@@ -1,0 +1,34 @@
+<div class="dashboard-container">
+  <div class="dashboard-header">
+    <h1 class="dashboard-title">{{ getWelcomeMessage() }}</h1>
+    <p class="dashboard-subtitle text-muted">
+      Welcome to your employee dashboard. Here's an overview of your information and quick access to common tasks.
+    </p>
+  </div>
+
+  <div *ngIf="isLoading" class="dashboard-loading">
+    <app-loading-spinner 
+      size="lg" 
+      message="Loading dashboard..."
+      centered="true">
+    </app-loading-spinner>
+  </div>
+
+  <div *ngIf="!isLoading" class="dashboard-content">
+    <div class="row mb-4">
+      <div class="col-12">
+        <app-dashboard-stats></app-dashboard-stats>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-lg-8 mb-4">
+        <app-recent-activity></app-recent-activity>
+      </div>
+      
+      <div class="col-lg-4 mb-4">
+        <app-quick-actions></app-quick-actions>
+      </div>
+    </div>
+  </div>
+</div>

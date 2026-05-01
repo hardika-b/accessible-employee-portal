@@ -1,0 +1,23 @@
+<button
+  [class]="getButtonClass()"
+  [disabled]="disabled || loading"
+  [attr.aria-label]="getAriaLabel()"
+  [attr.aria-describedby]="ariaDescribedBy"
+  [attr.aria-busy]="loading"
+  [tabIndex]="getTabIndex()"
+  (click)="onClick($event)">
+  
+  <span class="button-content" [class.visually-hidden]="loading">
+    <ng-content></ng-content>
+  </span>
+  
+  <span class="spinner-border spinner-border-sm me-2" 
+        *ngIf="loading"
+        role="status"
+        aria-hidden="true">
+  </span>
+  
+  <span class="sr-only" *ngIf="loading">
+    Loading, please wait
+  </span>
+</button>

@@ -1,0 +1,66 @@
+.dashboard-container {
+  .dashboard-header {
+    margin-bottom: 2rem;
+    
+    .dashboard-title {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #212529;
+      margin-bottom: 0.5rem;
+      
+      @media (max-width: 768px) {
+        font-size: 1.5rem;
+      }
+    }
+    
+    .dashboard-subtitle {
+      font-size: 1.125rem;
+      line-height: 1.6;
+      margin-bottom: 0;
+      
+      @media (max-width: 768px) {
+        font-size: 1rem;
+      }
+    }
+  }
+  
+  .dashboard-loading {
+    min-height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .dashboard-content {
+    animation: fadeIn 0.5s ease-in;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// High contrast mode support
+@media (prefers-contrast: high) {
+  .dashboard-container {
+    .dashboard-title {
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    }
+  }
+}
+
+// Reduced motion support
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-container {
+    .dashboard-content {
+      animation: none;
+    }
+  }
+}

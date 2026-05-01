@@ -1,0 +1,38 @@
+<div 
+  *ngIf="isOpen"
+  class="modal fade show d-block"
+  tabindex="-1"
+  [id]="getModalId()"
+  role="dialog"
+  aria-modal="true"
+  [attr.aria-labelledby]="title ? `${getModalId()}-title` : null"
+  (keydown)="onKeydown($event)">
+  
+  <div class="modal-backdrop show" (click)="onBackdropClick($event)"></div>
+  
+  <div [class]="getModalClass()" role="document">
+    <div class="modal-content" appFocusTrap>
+      <div class="modal-header" *ngIf="title">
+        <h5 
+          class="modal-title" 
+          [id]="`${getModalId()}-title`">
+          {{ title }}
+        </h5>
+        <button 
+          type="button" 
+          class="btn-close"
+          aria-label="Close modal"
+          (click)="onClose()">
+        </button>
+      </div>
+      
+      <div class="modal-body">
+        <ng-content></ng-content>
+      </div>
+      
+      <div class="modal-footer" *ngIf="title">
+        <ng-content select="[modal-footer]"></ng-content>
+      </div>
+    </div>
+  </div>
+</div>

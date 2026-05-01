@@ -1,0 +1,53 @@
+.skip-to-main {
+  position: absolute;
+  top: -40px;
+  left: 6px;
+  background: #0056b3;
+  color: white;
+  padding: 8px 16px;
+  text-decoration: none;
+  z-index: 1000;
+  border-radius: 4px;
+  font-weight: 500;
+  border: 2px solid transparent;
+  min-height: 44px;
+  min-width: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &:focus {
+    top: 6px;
+    outline: 2px solid white;
+    outline-offset: 2px;
+    border-color: white;
+  }
+
+  &:hover {
+    background: #004085;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+  }
+}
+
+// High contrast mode support
+@media (prefers-contrast: high) {
+  .skip-to-main {
+    border-width: 3px;
+    border-color: white;
+    
+    &:focus {
+      border-color: #000000;
+      background: #000000;
+      color: white;
+    }
+  }
+}
+
+// Reduced motion support
+@media (prefers-reduced-motion: reduce) {
+  .skip-to-main {
+    transition: none;
+  }
+}

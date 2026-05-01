@@ -1,0 +1,48 @@
+<section class="recent-activity" aria-label="Recent Activity">
+  <div class="card">
+    <div class="card-header">
+      <h2 class="card-title h5 mb-0">Recent Activity</h2>
+    </div>
+    
+    <div class="card-body">
+      <div class="activity-list">
+        <article 
+          *ngFor="let activity of activities; trackBy: trackByActivity"
+          class="activity-item d-flex align-items-start"
+          role="article">
+          
+          <div class="activity-icon me-3">
+            <i 
+              [class]="'bi ' + activity.icon"
+              class="text-primary"
+              aria-hidden="true">
+            </i>
+          </div>
+          
+          <div class="activity-content flex-grow-1">
+            <h3 class="activity-title h6 mb-1">{{ activity.title }}</h3>
+            <p class="activity-description text-muted mb-2">{{ activity.description }}</p>
+            
+            <div class="activity-meta d-flex align-items-center justify-content-between">
+              <time class="activity-timestamp small text-muted" datetime="2023-12-01">
+                {{ activity.timestamp }}
+              </time>
+              
+              <span 
+                class="activity-status badge"
+                [class]="'bg-' + (activity.status === 'pending' ? 'warning' : 'success') + '-subtle text-' + (activity.status === 'pending' ? 'warning' : 'success')">
+                {{ getActivityStatusText(activity.status) }}
+              </span>
+            </div>
+          </div>
+        </article>
+      </div>
+      
+      <div class="activity-footer mt-3">
+        <button class="btn btn-outline-primary btn-sm" type="button">
+          View All Activity
+        </button>
+      </div>
+    </div>
+  </div>
+</section>

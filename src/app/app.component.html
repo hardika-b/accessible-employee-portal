@@ -1,0 +1,21 @@
+<div class="app-container">
+  <app-skip-link></app-skip-link>
+  
+  <app-header 
+    [isNavigationOpen]="isNavigationOpen"
+    (toggleNavigation)="toggleNavigation()"
+    (keydown)="onNavigationKeydown($event)">
+  </app-header>
+
+  <main id="main-content" class="main-content" role="main" tabindex="-1">
+    <div class="container-fluid py-4">
+      <div aria-live="polite" aria-atomic="true" class="sr-only">
+        {{ isNavigationOpen ? 'Navigation opened' : 'Navigation closed' }}
+      </div>
+      
+      <router-outlet></router-outlet>
+    </div>
+  </main>
+
+  <app-footer></app-footer>
+</div>

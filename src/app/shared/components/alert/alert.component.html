@@ -1,0 +1,21 @@
+<div 
+  *ngIf="show"
+  [class]="getAlertClass()"
+  [attr.aria-live]="getAriaLive()"
+  [attr.role]="getRole()"
+  tabindex="-1">
+  
+  <i [class]="getIconClass()" class="alert-icon me-2" aria-hidden="true"></i>
+  
+  <div class="alert-content">
+    <ng-content></ng-content>
+  </div>
+  
+  <button 
+    *ngIf="dismissible"
+    type="button" 
+    class="btn-close"
+    aria-label="Dismiss alert"
+    (click)="onClose()">
+  </button>
+</div>

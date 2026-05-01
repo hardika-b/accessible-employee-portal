@@ -1,0 +1,47 @@
+<form 
+  [id]="getFormId()"
+  class="accessible-form"
+  (ngSubmit)="onSubmit()"
+  novalidate>
+  
+  <fieldset 
+    class="form-fieldset"
+    [attr.aria-describedby]="formDescription ? getDescriptionId() : null">
+    
+    <legend class="form-legend" *ngIf="formTitle">
+      {{ formTitle }}
+    </legend>
+    
+    <p 
+      *ngIf="formDescription"
+      [id]="getDescriptionId()"
+      class="form-description text-muted">
+      {{ formDescription }}
+    </p>
+    
+    <div class="form-content">
+      <ng-content></ng-content>
+    </div>
+    
+    <div class="form-actions" role="group" aria-label="Form actions">
+      <app-accessible-button
+        variant="primary"
+        type="submit"
+        [loading]="loading"
+        [disabled]="disabled"
+        aria-label="Submit form">
+        {{ submitButtonText }}
+      </app-accessible-button>
+      
+      <app-accessible-button
+        *ngIf="showCancelButton"
+        variant="secondary"
+        type="button"
+        [disabled]="loading || disabled"
+        (click)="onCancel()"
+        aria-label="Cancel form">
+        {{ cancelButtonText }}
+      </app-accessible-button>
+    </div>
+  </fieldset>
+</form>

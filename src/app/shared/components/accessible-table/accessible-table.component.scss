@@ -1,0 +1,106 @@
+.table-container {
+  overflow-x: auto;
+}
+
+.table {
+  margin-bottom: 0;
+  width: 100%;
+  
+  .table-caption {
+    caption-side: top;
+    font-size: 0.875rem;
+    color: #6c757d;
+    padding: 0.75rem;
+    text-align: left;
+    font-weight: 600;
+  }
+  
+  th {
+    background-color: #f8f9fa;
+    font-weight: 600;
+    color: #495057;
+    border-top: none;
+    position: relative;
+    
+    &[aria-sort] {
+      cursor: pointer;
+      user-select: none;
+      
+      &:hover {
+        background-color: #e9ecef;
+      }
+      
+      &:focus {
+        outline: 2px solid #0056b3;
+        outline-offset: -2px;
+      }
+    }
+    
+    .sort-icon {
+      font-size: 0.75rem;
+      opacity: 0.6;
+      transition: opacity 0.2s ease;
+    }
+    
+    &:hover .sort-icon {
+      opacity: 1;
+    }
+  }
+  
+  td {
+    vertical-align: middle;
+  }
+  
+  &.table-striped {
+    tbody tr:nth-of-type(odd) {
+      background-color: rgba(0, 0, 0, 0.02);
+    }
+  }
+  
+  &.table-bordered {
+    th,
+    td {
+      border: 1px solid #dee2e6;
+    }
+  }
+}
+
+.table-loading {
+  min-height: 200px;
+}
+
+// High contrast mode support
+@media (prefers-contrast: high) {
+  .table {
+    &.table-bordered {
+      th,
+      td {
+        border-width: 2px;
+      }
+    }
+    
+    th[aria-sort] {
+      border: 1px solid transparent;
+      
+      &:hover,
+      &:focus {
+        border-color: #0056b3;
+      }
+    }
+  }
+}
+
+// Reduced motion support
+@media (prefers-reduced-motion: reduce) {
+  .table {
+    th {
+      .sort-icon {
+        transition: none;
+      }
+      
+      &[aria-sort] {
+        transition: none;
+      }
+    }
+  }
+}

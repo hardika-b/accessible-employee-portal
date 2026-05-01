@@ -1,0 +1,75 @@
+.dashboard-stats {
+  .stat-card {
+    border: none;
+    border-radius: 0.75rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    cursor: pointer;
+    
+    &:hover,
+    &:focus {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      outline: 2px solid var(--bs-primary);
+      outline-offset: 2px;
+    }
+    
+    .stat-header {
+      .stat-title {
+        font-weight: 600;
+        color: #495057;
+      }
+      
+      .stat-icon {
+        font-size: 1.5rem;
+      }
+    }
+    
+    .stat-content {
+      .stat-value {
+        .stat-number {
+          font-size: 2rem;
+          line-height: 1;
+        }
+        
+        .stat-unit {
+          font-size: 0.875rem;
+          font-weight: 500;
+        }
+      }
+      
+      .stat-trend {
+        .trend-icon {
+          font-size: 0.75rem;
+        }
+        
+        .trend-text {
+          font-weight: 500;
+        }
+      }
+    }
+  }
+}
+
+// High contrast mode support
+@media (prefers-contrast: high) {
+  .dashboard-stats {
+    .stat-card {
+      border: 2px solid #000;
+      
+      &:hover,
+      &:focus {
+        border-color: var(--bs-primary);
+        outline-width: 3px;
+      }
+    }
+  }
+}
+
+// Reduced motion support
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-stats {
+    .stat-card {
+      transition: none;
+    }
+  }
+}

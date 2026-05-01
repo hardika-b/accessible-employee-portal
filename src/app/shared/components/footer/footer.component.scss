@@ -1,0 +1,56 @@
+.footer {
+  .text-muted {
+    color: #6c757d !important;
+  }
+
+  a {
+    transition: color 0.2s ease;
+
+    &:hover,
+    &:focus {
+      color: #0056b3 !important;
+      text-decoration: underline !important;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 2px;
+    }
+
+    &:focus-visible {
+      outline: 2px solid #0056b3;
+      outline-offset: 2px;
+      border-radius: 2px;
+    }
+  }
+
+  h5 {
+    color: #343a40;
+  }
+
+  hr {
+    border-color: rgba(0, 0, 0, 0.1);
+  }
+}
+
+// High contrast mode support
+@media (prefers-contrast: high) {
+  .footer {
+    border-top-width: 2px;
+    
+    a {
+      border: 1px solid transparent;
+      
+      &:hover,
+      &:focus {
+        border-color: #0056b3;
+      }
+    }
+  }
+}
+
+// Reduced motion support
+@media (prefers-reduced-motion: reduce) {
+  .footer {
+    a {
+      transition: none;
+    }
+  }
+}

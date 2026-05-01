@@ -1,0 +1,70 @@
+<div class="table-container" *ngIf="!loading">
+  <table 
+    [class]="getTableClass()"
+    role="table"
+    aria-label="{{ caption || 'Data table' }}">
+    
+    <caption *ngIf="caption" class="table-caption">
+      {{ caption }}
+    </caption>
+    
+    <thead>
+      <tr role="row">
+        <th 
+          *ngFor="let column of columns; trackBy: trackByColumn"
+          [style.width]="getColumnWidth(column)"
+          [class]="getCellClass(column)"
+          role="columnheader"
+          [attr.aria-sort]="column.sortable ? 'none' : null"
+          [attr.tabindex]="column.sortable ? 0 : -1"
+          (click)="onSort(column)"
+          (keydown)="onSort(column)">
+          
+          {{ column.label }}
+          
+          <i 
+            *ngIf="column.sortable"
+            [class]="getSortIcon(column)"
+            class="sort-icon ms-1"
+            aria-hidden="true">
+          </i>
+        </th>
+      </tr>
+    </thead>
+    
+    <tbody>
+      <ng-container *ngIf="data.length > 0; else emptyTemplate">
+        <tr 
+          *ngFor="let row of data; trackBy: trackByRow"
+          role="row">
+          <td 
+            *ngFor="let column of columns; trackBy: trackByColumn"
+            [class]="getCellClass(column)"
+            role="gridcell">
+            
+            {{ row[column.key] }}
+          </td>
+        </tr>
+      </ng-container>
+      
+      <ng-template #emptyTemplate>
+        <tr role="row">
+          <td 
+            [attr.colspan]="columns.length"
+            class="text-center text-muted py-4"
+            role="gridcell">
+            {{ emptyMessage }}
+          </td>
+        </tr>
+      </ng-template>
+    </tbody>
+  </table>
+</div>
+
+<div class="table-loading" *ngIf="loading">
+  <div class="d-flex justify-content-center align-items-center py-5">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Loading table data...</span>
+    </div>
+  </div>
+</div>
